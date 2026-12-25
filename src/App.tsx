@@ -9,13 +9,17 @@ import { initSettings, settingsOpen, setSettingsOpen } from "./settings";
 import {
   closeVideo,
   fileName,
+  inPoint,
   loadError,
   losslessMode,
   meta,
+  outPoint,
+  seekTo,
   setInAtPlayhead,
   setOutAtPlayhead,
   stageAspect,
   stepFrame,
+  stepSeconds,
   togglePlay,
 } from "./state";
 import { formatDuration } from "./format";
@@ -47,6 +51,8 @@ function App() {
         return;
       }
       if (isFormControl(e.target) || !meta()) return;
+      // Don't hijack browser/OS shortcuts like Ctrl+I, Cmd+O, or Alt+Arrow.
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
       switch (e.key) {
         case " ":
           e.preventDefault();
@@ -54,11 +60,21 @@ function App() {
           break;
         case "ArrowLeft":
           e.preventDefault();
-          stepFrame(-1);
+          if (e.shiftKey) stepSeconds(-1);
+          else stepFrame(-1);
           break;
         case "ArrowRight":
           e.preventDefault();
-          stepFrame(1);
+          if (e.shiftKey) stepSeconds(1);
+          else stepFrame(1);
+          break;
+        case "Home":
+          e.preventDefault();
+          seekTo(inPoint());
+          break;
+        case "End":
+          e.preventDefault();
+          seekTo(outPoint());
           break;
         case "i":
         case "I":

@@ -233,6 +233,13 @@ export function stepFrame(direction: 1 | -1): void {
   seekTo(currentTime() + direction * frameDur);
 }
 
+/** Pause and seek by a fixed number of seconds (e.g. Shift+Arrow for 1s jumps). */
+export function stepSeconds(deltaSecs: number): void {
+  if (videoEl) videoEl.pause();
+  setPlaying(false);
+  seekTo(currentTime() + deltaSecs);
+}
+
 /** Seed a centered 80% crop box (source pixels) so there's something to drag. */
 function seedCrop(): void {
   const m = meta();
